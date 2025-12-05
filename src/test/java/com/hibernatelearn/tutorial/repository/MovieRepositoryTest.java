@@ -29,7 +29,7 @@ public class MovieRepositoryTest {
 
     @Test
     public void findAll() {
-        Movie memento = movieRepository.findById(-2L);
+        Movie memento = movieRepository.findById(2L);
         assertThat(memento.getName()).as("mauvais fil récupéré").isEqualTo("Memento");
     }
 }
