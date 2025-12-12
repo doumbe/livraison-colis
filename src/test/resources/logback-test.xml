@@ -10,13 +10,18 @@
         </encoder>
     </appender>
 
+    <!-- Active le log des requêtes SQL envoyées à la base de données -->
     <logger name="org.hibernate.SQL" level="DEBUG" />
     <logger name="org.hibernate.type.descriptor.sql.BasicBinder" level="TRACE" />
+    <logger name="com.hibernatelearn.tutorial.repository.MovieRepository" level="TRACE" />
+
+    <!-- Active le log des transactions JPA (ouvertures et fermetures) -->
     <logger name="org.springframework.orm.jpa.JpaTransactionManager" level="DEBUG" />
+   <!-- Active le log des ouvertures et fermetures de sessions Hibernate -->
     <logger name="org.hibernate.internal.SessionImpl" level="TRACE" />
 
-    <root level="WARN">
-        <appender-ref ref="STDOUT" />
-    </root>
+   <root level="WARN">
+       <appender-ref ref="STDOUT" />
+   </root>
 
 </configuration>
