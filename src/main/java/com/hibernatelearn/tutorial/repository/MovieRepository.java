@@ -9,6 +9,7 @@ import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
+import java.util.Optional;
 
 @Repository
 public class MovieRepository {
@@ -27,9 +28,16 @@ public class MovieRepository {
 //        LOGGER.trace(String.valueOf("entityManager.contains() : " + entityManager.contains(movie)));
 //    }
 
+//    @Transactional
+//    public void persist(Movie movie) {
+//        entityManager.persist(movie); // cette méthode met le movie dans la session
+//    }
+
+    // En version améliorer de la méthode persist en retournant un objet Movie
     @Transactional
-    public void persist(Movie movie) {
+    public Movie persist(Movie movie) {
         entityManager.persist(movie); // cette méthode met le movie dans la session
+        return movie;
     }
 
 
@@ -57,12 +65,47 @@ public class MovieRepository {
     @Transactional
     public Movie merge(Movie movie) {
         return entityManager.merge(movie);
+//        Movie result = entityManager.find(Movie.class, movie.getId()); // On va chercher dans le cache
+//        return result;
     }
 
+//    @Transactional
+//    public Movie update(Movie movie) {
+//        return entityManager.merge(movie);
+//    }
+
     @Transactional
-    public void remove(Long l) {
-        Movie movie = entityManager.find(Movie.class, l);
-        entityManager.remove(movie);
+    public Optional<Movie> update(Movie movie) {
+
+        if(movie.getId() == null) return Optional.empty();
+
+        Movie dbMovie = entityManager.find(Movie.class, movie.getId());
+
+        if (dbMovie != null) {
+            dbMovie.setName(movie.getName());
+            dbMovie.setDescription(movie.getDescription());
+            dbMovie.setTitle(movie.getTitle());
+        }
+        return Optional.ofNullable(dbMovie);
+    }
+
+//    @Transactional
+//    public void remove(Long l) {
+//        Movie movie = entityManager.find(Movie.class, l);
+//        entityManager.remove(movie);
+//    }
+
+    @Transactional
+    public boolean remove(Long l) {
+        boolean result = false;
+        if (l != null) {
+            Movie movie = entityManager.find(Movie.class, l);
+            if (movie != null) {
+                entityManager.remove(movie);
+                result = true;
+            }
+        }
+        return  result;
     }
 
 //    @Transactional

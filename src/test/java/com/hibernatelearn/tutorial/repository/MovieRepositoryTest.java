@@ -1,7 +1,8 @@
 package com.hibernatelearn.tutorial.repository;
 
-import com.hibernatelearn.tutorial.config.PersistenceConfig;
+import com.hibernatelearn.tutorial.config.PersistenceConfigTest;
 import com.hibernatelearn.tutorial.domain.Movie;
+import com.hibernatelearn.tutorial.service.MovieService;
 import org.hibernate.LazyInitializationException;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -19,7 +20,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 @ExtendWith(SpringExtension.class)
-@ContextConfiguration(classes = {PersistenceConfig.class})
+@ContextConfiguration(classes = {PersistenceConfigTest.class})
 @SqlConfig(dataSource = "dataSourceH2", transactionManager = "transactionManager")
 @Sql({"/data/data-test.sql"})
 public class MovieRepositoryTest {
@@ -28,6 +29,8 @@ public class MovieRepositoryTest {
 
     @Autowired
     private MovieRepository movieRepository;
+    @Autowired
+    private MovieService movieService;
 
     @Test
     public void save_movie() {
@@ -97,6 +100,5 @@ public class MovieRepositoryTest {
             assertThat(movie.getId()).as("la référence n'a pas été correctement chargée ").isEqualTo(1);
         });
     }
-
 
 }
