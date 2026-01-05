@@ -4,15 +4,21 @@ package com.hibernatelearn.tutorial.domain;
 import jakarta.persistence.*;
 
 @Entity
-@Table(name = "hibernates")
+@Table(name = "Movie", schema = "hibernates" )
 public class Movie {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @GeneratedValue(strategy = GenerationType.SEQUENCE)
     private Long  id;
+
+    @Column(nullable = false)
     private String name;
+
     private String title;
+
     private String description;
+
+    private Certification certification;
 
     public Long getId() {
         return id;
@@ -44,5 +50,12 @@ public class Movie {
 
     public void setDescription(String description) {
         this.description = description;
+    }
+
+    public Certification getCertification() {
+        return certification;
+    }
+    public void setCertification(Certification certification) {
+        this.certification = certification;
     }
 }

@@ -1,6 +1,7 @@
 package com.hibernatelearn.tutorial.repository;
 
 import com.hibernatelearn.tutorial.config.PersistenceConfigTest;
+import com.hibernatelearn.tutorial.domain.Certification;
 import com.hibernatelearn.tutorial.domain.Movie;
 import com.hibernatelearn.tutorial.service.MovieService;
 import org.hibernate.LazyInitializationException;
@@ -36,6 +37,7 @@ public class MovieRepositoryTest {
     public void save_movie() {
         Movie movie = new Movie();
         movie.setName("Inception");
+        movie.setCertification(Certification.INTERDIT_MOINS_12);
         movieRepository.persist(movie);
         System.out.println("Movie saved with id: " + movie.getId());
     }

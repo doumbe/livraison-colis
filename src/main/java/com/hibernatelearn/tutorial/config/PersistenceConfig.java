@@ -3,6 +3,7 @@ package com.hibernatelearn.tutorial.config;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.ComponentScan;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.context.annotation.Primary;
 import org.springframework.jdbc.datasource.DriverManagerDataSource;
 import org.springframework.orm.jpa.JpaTransactionManager;
 import org.springframework.orm.jpa.JpaVendorAdapter;
@@ -20,10 +21,11 @@ import java.util.Properties;
 public class PersistenceConfig {
 
     @Bean
+    @Primary
     public LocalContainerEntityManagerFactoryBean entityManagerFactory() {
         LocalContainerEntityManagerFactoryBean em = new LocalContainerEntityManagerFactoryBean();
         em.setDataSource(dataSource());
-        em.setPackagesToScan(new String[] {"com.hibernatelearn.tutorial"});
+        em.setPackagesToScan(new String[] {"com.hibernatelearn.tutorial.domain", "com.hibernatelearn.tutorial.converter"});
 
         JpaVendorAdapter vendorAdapter = new HibernateJpaVendorAdapter();
         em.setJpaVendorAdapter(vendorAdapter);
@@ -33,6 +35,7 @@ public class PersistenceConfig {
     }
 
     @Bean
+    @Primary
     public DataSource dataSource() {
 
         DriverManagerDataSource dataSource = new DriverManagerDataSource();
@@ -45,6 +48,7 @@ public class PersistenceConfig {
     }
 
     @Bean
+    @Primary
     public PlatformTransactionManager transactionManager() {
         JpaTransactionManager transactionManager = new JpaTransactionManager();
         transactionManager.setEntityManagerFactory(entityManagerFactory().getObject());
