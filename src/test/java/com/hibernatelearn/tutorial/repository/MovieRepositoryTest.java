@@ -35,9 +35,10 @@ public class MovieRepositoryTest {
 
     @Test
     public void save_movie() {
-        Movie movie = new Movie();
-        movie.setName("Inception");
-        movie.setCertification(Certification.INTERDIT_MOINS_12);
+        Movie movie = new Movie()
+                .setName("Inception").setDescription("test")
+                .setTitle("The Inception !")
+                .setCertification(Certification.INTERDIT_MOINS_12);
         movieRepository.persist(movie);
         System.out.println("Movie saved with id: " + movie.getId());
     }
@@ -46,6 +47,9 @@ public class MovieRepositoryTest {
     public void findAll() {
         Movie memento = movieRepository.findById(2L);
         assertThat(memento.getName()).as("mauvais fil récupéré").isEqualTo("Memento");
+        assertThat(memento.getCertification()).
+                as("le converter n'a pas fonctionné.").
+                isEqualTo((Certification.INTERDIT_MOINS_12));
     }
 
     @Test
@@ -63,10 +67,10 @@ public class MovieRepositoryTest {
 
     @Test
     public void merge_casSimule() {
-        Movie movie = new Movie();
-        movie.setName("Inception 2 ==========");
+        Movie movie = new Movie()
+        .setName("Inception 2 ==========");
         System.out.println("Movie saved with id: " + movie.getId());
-        movie.setId(1L);
+        //movie.setId(1L);
         Movie mergeMovie = movieRepository.merge(movie);
         assertThat(mergeMovie).as("Le nom du film n'a pas été mise à jour").isEqualTo("Inception 2");
     }
